@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ query }} - Style Timeline</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <div class="header">
+        <h1>Style Timeline</h1>
+    </div>
+
+    <div class="search-bar">
+        <form action="/results" method="GET">
+            <input type="text" name="query" value="{{ query }}">
+            <button type="submit">Search</button>
+        </form>
+    </div>
+
+    <a class="back-link" href="/">← Back to home</a>
+
+    <div class="results-info">
+        <h2>Results for "{{ query }}"</h2>
+        <p>{{ artworks|length }} artworks found, sorted by year</p>
+    </div>
+
+    {% if artworks %}
+        <div class="timeline">
+            {% for artwork in artworks %}
+                <div class="card">
+                    <img src="{{ artwork.image_url }}" alt="{{ artwork.title }}"
+                         onerror="this.src='https://via.placeholder.com/200x180?text=No+Image'">
+                    <div class="card-info">
+                        <p class="card-style">{{ artwork.style }}</p>
+                        <h3>{{ artwork.title }}</h3>
+                        <p>{{ artwork.artist }}</p>
+                        <p>{{ artwork.date }}</p>
+                        {% if artwork.medium %}
+                            <p>{{ artwork.medium[:60] }}...</p>
+                        {% endif %}
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="no-results">
+            <p>No artworks found for "{{ query }}". Try a different search term.</p>
+        </div>
+    {% endif %}
+
+</body>
+</html>

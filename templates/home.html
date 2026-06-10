@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Style Timeline</title>
+        <link rel="stylesheet" href="/static/style.css">
+    </head>
+    <body>
+        <div class="header">
+            <h1>Style Timeline</h1>
+            <p>Ecplore art history by movement or date range</p>
+        </div>
+        <div class="main">
+            <p>Enter an art movement (like "Impressionism") or date range (like "1880-1910")</p>
+            <form action="/results" method="GET">
+                <input type="text" name="query" placeholder="e.g. Impressionism">
+                <button type=""submit>Search</button>
+
+                {% if error %}
+                    <p class="error">{{ error }}</p>
+                {% endif %}
+
+                <div class="movements-list">
+                    <p>Try one of these:</p>
+                    {% for m in movements %}
+                        <a href="/results?query={{ m }}">{{ m }}</a>
+                    {% endfor %}
+                </div>
+
+            </form>
+        </div>
+    </body>
+</html>
